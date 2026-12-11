@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Next.js & Build Artifacts
+.next/
+out/
+build/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables & secrets
+.env*
+!.env.example
+*.pem
+*.key
+*.dump
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# KnowledgeOS local storage & logs
+backend/storage/
+logs/
+*.log

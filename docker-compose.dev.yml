@@ -1,0 +1,22 @@
+# Development override: exposes PostgreSQL and Qdrant locally and enables relaxed dev defaults
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knowledgeos_dev}
+
+  qdrant:
+    ports:
+      - "6333:6333"
+
+  backend:
+    environment:
+      ENVIRONMENT: development
+      DEBUG: "true"
+      LOG_LEVEL: DEBUG
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knowledgeos_dev}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev_only_local_secret_change_me}
+      AUTH_COOKIE_SECURE: "false"
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
